@@ -5,9 +5,11 @@ from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import inspect, text
 from werkzeug.security import check_password_hash, generate_password_hash
 
+BASE_DIR = os.path.abspath(os.path.dirname(__file__))
+
 app = Flask(__name__)
 app.config["SECRET_KEY"] = "pipe-dream-dev-secret-key"
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///pipe_dream.db"
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///" + os.path.join(BASE_DIR, "pipe_dream.db")
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 db = SQLAlchemy(app)
@@ -239,7 +241,7 @@ def admin_delete_user(user_id):
     db.session.commit()
     return jsonify({"message": "User deleted."}), 200
 
+init_db()
 
 if __name__ == "__main__":
-    init_db()
     app.run(debug=True)
