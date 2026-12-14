@@ -68,8 +68,8 @@
         filledCount: 0,
         outletSide: "right",
         outletIndex: 0,
-        countdown: 15.0,
-        lastTickSecond: 15,
+        countdown: 30.0,
+        lastTickSecond: 30,
         phase: "COUNTDOWN",
         paused: true,
         fastFlow: false,
@@ -154,7 +154,7 @@
         state.outletSide = OUTLET_SIDES[Math.floor(Math.random() * OUTLET_SIDES.length)];
         state.outletIndex = Math.floor(Math.random() *
             (state.outletSide === "top" || state.outletSide === "bottom" ? COLS : ROWS));
-        state.countdown = Math.max(8.0, 15.0 - (levelNum - 1) * 1.0);
+        state.countdown = Math.max(8.0, 30.0 - (levelNum - 1) * 1.0);
         state.lastTickSecond = Math.ceil(state.countdown);
         state.phase = "COUNTDOWN";
         state.paused = false;
